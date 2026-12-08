@@ -1,0 +1,868 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#004282">
+<title>Boiler entkalken · ep-group Haustechnik, Horn (Designbeispiel)</title>
+<link rel="icon" href="bilder/logo-ep-group-haustechnik.svg" type="image/svg+xml">
+<link rel="preload" as="image" href="bilder/hero-2400.webp" media="(min-width: 761px)">
+<link rel="preload" as="image" href="bilder/hero-handy.webp" media="(max-width: 760px)">
+<style>
+@font-face { font-family: "Signika"; src: url("schrift/signika-latin-wght-grad.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+:root {
+  --alu-0: #f6f7f8; --alu-1: #e8ebee; --alu-2: #d9dee3; --fuge: #b3bcc6;
+  --ink: #0f2236; --ink-2: #3a4a5d;
+  --blau: #004282; --blau-tief: #00315f; --nacht: #071a2e; --mittel: #4071a1; --hell: #80a0c0; --wahl: #dbe5ef; --auf-blau: #c9d7e7;
+  --gut: #1d6439; --kohle: #1c1d1f;
+  --rand: clamp(16px, 4.2vw, 56px); --spalt: clamp(24px, 3vw, 48px); --bt: clamp(6px, 0.8vw, 12px);
+  --abstand: clamp(72px, 9vw, 140px);
+  --ease: cubic-bezier(0.16, 1, 0.3, 1); --radius: 6px;
+  --kopf: 68px;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--kopf) + 12px); }
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { margin: 0; background: var(--alu-0); color: var(--ink); font-family: "Signika", "Segoe UI", system-ui, sans-serif;
+  font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem); line-height: 1.55; font-variant-numeric: tabular-nums; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 { margin: 0; line-height: 1.06; text-wrap: balance; font-weight: 700; }
+p, ul, ol, dl, figure { margin: 0; }
+p, li, dd { text-wrap: pretty; }
+a { color: var(--blau); text-underline-offset: 0.22em; }
+:focus-visible { outline: 3px solid var(--blau); outline-offset: 3px; border-radius: 3px; }
+.dunkel :focus-visible { outline-color: #fff; }
+.nw { white-space: nowrap; }
+.innen { width: min(100% - 2 * var(--rand), 1280px); margin-inline: auto; }
+.icon { width: 1.15em; height: 1.15em; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.h2 { font-size: clamp(2rem, 1.25rem + 2.6vw, 3.5rem); letter-spacing: -0.01em; color: var(--blau); }
+.dunkel .h2 { color: #fff; }
+.lead { font-size: clamp(1.1875rem, 1rem + 0.45vw, 1.375rem); }
+.band { height: calc(var(--bt) * 3); background: linear-gradient(var(--blau) 0 33.4%, var(--mittel) 33.4% 66.7%, var(--hell) 66.7% 100%); }
+.symbol { font-size: 0.75rem; letter-spacing: .02em; color: rgba(255, 255, 255, .7); }
+
+/* ---------- Knöpfe ---------- */
+.knopf { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 58px; padding: 16px 28px 22px;
+  background: var(--blau); color: #fff; font: inherit; font-size: 1.125rem; font-weight: 600; line-height: 1.2; text-decoration: none; border: 0; border-radius: var(--radius); cursor: pointer; overflow: hidden; transition: background-color 180ms var(--ease); }
+.knopf::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 8px; background: linear-gradient(var(--mittel) 0 50%, var(--hell) 50% 100%); }
+.knopf:hover { background: var(--blau-tief); }
+.knopf .icon { transition: transform 300ms var(--ease); }
+.knopf:hover .icon { transform: translateX(4px); }
+.knopf--hell { background: #fff; color: var(--blau); }
+.knopf--hell:hover { background: var(--wahl); }
+.knopf--rand { background: transparent; color: var(--blau); box-shadow: inset 0 0 0 2px var(--blau); }
+.knopf--rand::after { display: none; }
+.knopf--rand:hover { background: var(--wahl); }
+/* Wasser-Knöpfe: A im Hero, B am Ende des Boiler-Teils */
+/* ---------- A · Wasser im Knopf ---------- */
+.k-a { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 66px; padding: 18px 34px;
+  border-radius: 10px; color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; text-shadow: 0 1px 2px rgba(0, 20, 45, .45);
+  background: linear-gradient(180deg, #1b3f63 0%, #0b2846 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), inset 0 0 0 1px rgba(255, 255, 255, .16), 0 14px 30px rgba(0, 0, 0, .32); }
+.k-a .wasser { position: absolute; z-index: -1; left: 0; right: 0; bottom: 0; height: 175%; transform: translateY(68%); transition: transform 1100ms var(--ease); }
+.k-a .welle { position: absolute; inset: 0; background-repeat: repeat-x; }
+.k-a .welle--hinten { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q15 0 30 7 T60 7 T90 7 T120 7 V14 H0Z' fill='%234f95d6'/%3E%3C/svg%3E"), linear-gradient(#4f95d6, #2c6fb3);
+  background-size: 140px 14px, 100% 100%; background-position: 0 0, 0 13px; opacity: .65; }
+.k-a .welle--vorne { background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 14' preserveAspectRatio='none'%3E%3Cpath d='M0 7 Q15 1 30 7 T60 7 T90 7 T120 7 V14 H0Z' fill='%232f7fcf'/%3E%3C/svg%3E"), linear-gradient(#2f7fcf, #0f4f93);
+  background-size: 110px 12px, 100% 100%; background-position: 0 4px, 0 15px; }
+.k-a .glas { position: absolute; z-index: 1; left: 6px; right: 6px; top: 4px; height: 42%; border-radius: 8px 8px 30px 30px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, 0)); }
+.k-a .txt { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; }
+.k-a:hover .wasser, .k-a:focus-visible .wasser { transform: translateY(16%); }
+.k-a:active { transform: translateY(1px); }
+
+/* ---------- B · Wassertropfen aus Glas ---------- */
+.k-b { position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; gap: 10px; min-height: 66px; padding: 18px 36px;
+  border-radius: 999px; color: #fff; font-weight: 700; font-size: 1.25rem; text-decoration: none; text-shadow: 0 1px 2px rgba(0, 35, 80, .55);
+  background: radial-gradient(130% 120% at 50% 115%, rgba(150, 215, 255, .75) 0%, rgba(150, 215, 255, 0) 55%), linear-gradient(180deg, #3d8fd8 0%, #0d5aa6 55%, #08427e 100%);
+  box-shadow: inset 0 -8px 16px rgba(0, 25, 60, .45), inset 0 2px 1px rgba(255, 255, 255, .75), inset 0 0 0 1px rgba(255, 255, 255, .25), 0 12px 26px rgba(0, 40, 90, .38);
+  transition: transform 300ms var(--ease), box-shadow 300ms var(--ease); }
+.k-b .glanz { position: absolute; z-index: 1; left: 10%; right: 10%; top: 4px; height: 46%; border-radius: 999px; pointer-events: none;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .85) 0%, rgba(255, 255, 255, .18) 70%, rgba(255, 255, 255, 0) 100%); opacity: .6; }
+.k-b .txt { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 10px; }
+.k-b i { position: absolute; z-index: 0; bottom: -10px; width: var(--g, 6px); height: var(--g, 6px); border-radius: 50%; left: var(--x);
+  background: radial-gradient(circle at 35% 30%, rgba(255, 255, 255, .95), rgba(255, 255, 255, .25) 45%, rgba(255, 255, 255, .05) 70%);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .35); opacity: 0; }
+.k-b:hover { transform: translateY(-2px) scale(1.02); box-shadow: inset 0 -8px 16px rgba(0, 25, 60, .45), inset 0 2px 1px rgba(255, 255, 255, .75), inset 0 0 0 1px rgba(255, 255, 255, .3), 0 18px 32px rgba(0, 40, 90, .45); }
+.k-b:active { transform: scale(.98); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .k-a .welle--hinten { animation: fliessen 5s linear infinite reverse; }
+  .k-a .welle--vorne { animation: fliessen2 3.2s linear infinite; }
+  .k-b i { animation: blase var(--d, 4s) ease-in var(--v, 0s) infinite; }
+}
+@keyframes fliessen { to { background-position: 140px 0, 0 13px; } }
+@keyframes fliessen2 { to { background-position: 110px 4px, 0 15px; } }
+@keyframes blase { 0% { transform: translateY(0) translateX(0); opacity: 0; } 15% { opacity: .9; } 70% { transform: translateY(-60px) translateX(3px); opacity: .7; } 100% { transform: translateY(-84px) translateX(-2px); opacity: 0; } }
+.k-a .icon, .k-b .icon { transition: transform 300ms var(--ease); }
+.k-a:hover .icon, .k-b:hover .icon { transform: translateX(4px); }
+.knopf__neben { font-size: 0.9375rem; color: #c9d7e7; }
+.aktion { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; }
+.tel-link { display: inline-flex; align-items: center; gap: 8px; font-weight: 600; font-size: 1.125rem; text-decoration: none; color: inherit; }
+.tel-link strong { font-size: 1.25rem; }
+
+/* ---------- Entwurfs-Steuerung ---------- */
+.steuer { position: fixed; z-index: 60; left: 16px; bottom: 16px; background: rgba(27, 36, 48, .94); color: #d9e1ea; font-size: 13px; border-radius: 12px; padding: 8px 12px; display: flex; gap: 10px; align-items: center; }
+.steuer a { color: #fff; font-weight: 600; }
+@media (max-width: 760px) { .steuer { display: none; } }
+
+/* ---------- Kopf ---------- */
+.kopf { position: sticky; top: 0; z-index: 50; background: rgba(246, 247, 248, .96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--alu-2); }
+.kopf__innen { display: flex; align-items: center; gap: 14px; min-height: var(--kopf); padding-block: 8px; }
+.marke img { height: 46px; width: auto; }
+.etikett { display: inline-flex; padding: 3px 10px; border: 1px solid var(--fuge); border-radius: 999px; font-size: 0.8125rem; font-weight: 600; color: var(--ink-2); background: #fff; }
+.menue { margin-left: auto; display: flex; align-items: center; gap: 24px; font-weight: 600; font-size: 1rem; }
+.menue a { color: var(--ink); text-decoration: none; }
+.menue a:hover { color: var(--blau); text-decoration: underline; }
+.menue .tel { display: inline-flex; align-items: center; gap: 8px; color: var(--blau); font-size: 1.0625rem; }
+@media (max-width: 1080px) { .menue a:not(.tel) { display: none; } }
+@media (max-width: 760px) { .menue .tel span { display: none; } .menue .tel { border: 1px solid var(--fuge); border-radius: var(--radius); padding: 9px 12px; background: #fff; } }
+
+/* ---------- 1 · Hero über die ganze Breite ---------- */
+.held { position: relative; min-height: min(calc(100svh - var(--kopf)), 940px); display: grid; align-items: end; color: #fff; background: var(--nacht); overflow: hidden; isolation: isolate; }
+.held__bild { position: absolute; inset: 0; z-index: -2; }
+.held__bild img { width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%; }
+.held::before { content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(0deg, #161618 0%, rgba(22, 22, 24, .9) 9%, rgba(22, 22, 24, 0) 36%),
+              linear-gradient(90deg, rgba(5, 15, 28, .92) 0%, rgba(5, 15, 28, .78) 34%, rgba(5, 15, 28, .2) 62%, rgba(5, 15, 28, 0) 78%); }
+.held__innen { padding-block: clamp(36px, 6vh, 90px) 8px; display: grid; gap: clamp(22px, 3.5vh, 44px); }
+.held__text { max-width: 620px; display: grid; gap: 20px; justify-items: start; }
+.held h1 { font-size: clamp(2.4rem, 1.1rem + 3.6vw, 4.4rem); letter-spacing: -0.015em; }
+.held .lead { color: #e3ebf3; max-width: 31em; }
+.held .tel-link strong { color: #fff; }
+.held .leise { color: #c9d7e7; font-size: 1rem; }
+.held .leise a { color: #fff; font-weight: 600; }
+.held__belege { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: 12px 24px; padding-block: 18px; border-top: 1px solid rgba(255, 255, 255, .22); }
+.held__belege ul { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 30px; font-weight: 600; font-size: 1rem; color: #e3ebf3; }
+.held__belege li { display: inline-flex; align-items: center; gap: 8px; }
+.held__belege .icon { color: var(--hell); }
+@media (prefers-reduced-motion: no-preference) {
+  .held__bild img { animation: heranzoomen 14s var(--ease) both; }
+  @keyframes heranzoomen { from { transform: scale(1.08); } to { transform: scale(1); } }
+  .held__text > * { animation: auftauchen 900ms var(--ease) both; }
+  .held__text > *:nth-child(2) { animation-delay: 120ms; } .held__text > *:nth-child(3) { animation-delay: 220ms; } .held__text > *:nth-child(4) { animation-delay: 300ms; }
+  @keyframes auftauchen { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+}
+
+/* ---------- 2 · Scroll-Film: Kalk wächst ---------- */
+.film { position: relative; height: 165vh; background: #161618; color: #fff; }
+.film__buehne { position: sticky; top: var(--kopf); height: calc(100svh - var(--kopf)); overflow: hidden; }
+.film canvas, .film__ersatz { position: absolute; inset: 0; width: 100%; height: 100%; }
+.film__ersatz img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.film__ersatz img + img { opacity: var(--p, 0); }
+.film__buehne::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(20, 21, 23, .85) 0%, rgba(20, 21, 23, .35) 38%, rgba(20, 21, 23, 0) 60%); }
+.kapitel { position: absolute; z-index: 2; left: var(--rand); top: 50%; transform: translateY(calc(-50% + 18px)); max-width: min(450px, 33vw); display: grid; gap: 14px; opacity: 0; transition: opacity 900ms ease, transform 1100ms var(--ease); }
+.kapitel.an { opacity: 1; transform: translateY(-50%); }
+.kapitel__nr { font-weight: 700; color: var(--hell); font-size: 1rem; }
+.kapitel h2 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.6rem); }
+.kapitel p { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); color: #dfe6ee; }
+.film__fortschritt { position: absolute; z-index: 2; left: var(--rand); right: var(--rand); bottom: 28px; height: 3px; background: rgba(255, 255, 255, .15); border-radius: 2px; transition: opacity 600ms ease; }
+.film.fertig .film__fortschritt { opacity: 0; }
+.film__fortschritt span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--hell); border-radius: 2px; }
+.film__symbol { position: absolute; z-index: 2; right: var(--rand); bottom: 44px; }
+@media (max-width: 760px) {
+  .film__buehne::after { background: linear-gradient(0deg, rgba(20, 21, 23, .95) 0%, rgba(20, 21, 23, .7) 38%, rgba(20, 21, 23, 0) 62%); }
+  .kapitel { top: auto; bottom: 104px; transform: translateY(18px); max-width: none; right: var(--rand); }
+  .kapitel.an { transform: none; }
+  .film__fortschritt { bottom: 84px; }
+  .film__symbol { top: 12px; bottom: auto; }
+}
+.film--still { height: auto; }
+.film--still .film__buehne { position: relative; top: 0; height: auto; display: grid; }
+.film--still .film__ersatz { position: relative; aspect-ratio: 16 / 9; }
+.film--still .film__buehne::after { display: none; }
+.film--still .kapitel { position: static; transform: none; opacity: 1; max-width: none; padding: 28px var(--rand); }
+.film--still .film__fortschritt, .film--still canvas { display: none; }
+
+/* ---------- 3 · Und im Boiler? (Bild bleibt stehen, Text läuft) ---------- */
+.boiler { padding-block: clamp(48px, 6vw, 96px); background: linear-gradient(#161618, var(--nacht) 260px); color: #fff; }
+.boiler__kopf { display: grid; gap: 12px; padding-bottom: 8px; }
+.boiler__kopf .lead { color: #c9d7e7; }
+.boiler__raster { display: grid; grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr); gap: var(--spalt); align-items: start; }
+.boiler__bilder { position: sticky; top: calc(var(--kopf) + max(16px, (100svh - var(--kopf) - 36vw) / 2)); aspect-ratio: 16 / 10.5; border-radius: 10px; overflow: hidden; background: #000; }
+.boiler__bilder img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; will-change: opacity, transform; }
+.boiler__bilder img + img { opacity: 0; }
+.boiler__bilder::after { content: ""; position: absolute; inset: 0; pointer-events: none; box-shadow: inset 0 0 80px rgba(0, 0, 0, .45); }
+.boiler__bilder .symbol { position: absolute; z-index: 1; right: 12px; bottom: 10px; }
+.schritte { display: grid; gap: 0; }
+.schritt { min-height: 21vh; display: grid; align-content: center; gap: 10px; padding-block: 16px; opacity: var(--o, .35); }
+.schritt__nr { display: inline-grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; border: 2px solid var(--hell); color: #fff; font-weight: 700; font-size: 0.9375rem; }
+.schritt h3 { font-size: clamp(1.5rem, 1.15rem + 1.1vw, 2.1rem); }
+.schritt p { color: #dfe6ee; font-size: 1.0625rem; max-width: 30em; }
+.schritt__mobil { display: none; }
+.boiler__schluss { margin-top: clamp(24px, 3vw, 40px); padding-top: 24px; border-top: 1px solid rgba(255, 255, 255, .18); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+.boiler__schluss-text { display: grid; gap: 6px; }
+.boiler__schluss p { font-size: clamp(1.4rem, 1.1rem + 1.1vw, 2rem); font-weight: 700; }
+@media (max-width: 900px) {
+  .boiler__raster { grid-template-columns: 1fr; }
+  .boiler__bilder { display: none; }
+  .schritt { min-height: 0; opacity: 1; padding-block: 14px 22px; }
+  .schritt__mobil { display: block; border-radius: 8px; overflow: hidden; margin-bottom: 4px; aspect-ratio: 16 / 7; object-fit: cover; width: 100%; }
+}
+
+/* ---------- 4 · Zwei Wege ---------- */
+.wege { padding-block: var(--abstand); }
+.wege__kopf { display: grid; gap: 16px; max-width: 760px; margin-bottom: clamp(32px, 4vw, 56px); }
+.wege__raster { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spalt); }
+.weg { background: #fff; border: 1px solid var(--fuge); border-radius: 10px; overflow: hidden; display: grid; grid-template-rows: auto 1fr; }
+.weg__bild { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: var(--alu-1); }
+.weg__bild img { width: 100%; height: 100%; object-fit: cover; }
+.nachweis { position: absolute; right: 8px; bottom: 8px; padding: 3px 8px; border-radius: 4px; background: rgba(8, 16, 26, .62); color: rgba(255, 255, 255, .88); font-size: 0.6875rem; letter-spacing: .01em; text-decoration: none; }
+a.nachweis:hover { color: #fff; text-decoration: underline; }
+.weg__inhalt { display: grid; gap: 18px; padding: clamp(22px, 2.4vw, 34px); align-content: start; }
+.weg h3 { font-size: clamp(1.75rem, 1.3rem + 1.2vw, 2.4rem); color: var(--blau); }
+.weg__fuer { font-weight: 700; color: var(--ink-2); }
+.haken { list-style: none; padding: 0; display: grid; gap: 10px; }
+.haken li { display: grid; grid-template-columns: 22px 1fr; gap: 10px; }
+.haken li::before { content: ""; width: 20px; height: 20px; margin-top: 4px; border-radius: 50%; background: var(--wahl) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23004282' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 14px no-repeat; }
+.preisliste { border-top: 2px solid var(--blau); }
+.preisliste div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--alu-2); }
+.preisliste dt { font-weight: 600; }
+.preisliste dd { margin: 0; font-weight: 700; font-size: 1.375rem; color: var(--blau); white-space: nowrap; }
+.preisliste small { display: block; padding-top: 8px; color: var(--ink-2); font-size: 0.9375rem; }
+.offerte { border-top: 2px solid var(--blau); padding-top: 14px; display: grid; gap: 6px; }
+.offerte strong { font-size: 1.75rem; color: var(--blau); }
+.offerte p { color: var(--ink-2); }
+@media (max-width: 900px) { .wege__raster { grid-template-columns: 1fr; } }
+
+/* ---------- 5 · Sorglos-Paket ---------- */
+.sorglos { background: var(--blau); color: #fff; }
+.sorglos__raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); align-items: stretch; }
+.sorglos__bild { position: relative; min-height: 420px; }
+.sorglos__bild img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 62% 50%; }
+.sorglos__inhalt { padding: var(--abstand) var(--rand); display: grid; gap: 22px; align-content: center; max-width: 680px; }
+.sorglos__marke { display: inline-flex; width: fit-content; padding: 4px 12px; border-radius: 999px; background: rgba(255, 255, 255, .14); font-weight: 600; font-size: 0.9375rem; color: #fff; }
+.sorglos .lead { color: var(--auf-blau); }
+.sorglos .haken li::before { background-color: #fff; }
+.sorglos .haken { font-size: 1.125rem; font-weight: 600; }
+.sorglos .preisliste { border-top-color: #fff; }
+.sorglos .preisliste div { border-bottom-color: rgba(255, 255, 255, .22); }
+.sorglos .preisliste dd { color: #fff; }
+.sorglos .preisliste small { color: var(--auf-blau); }
+.preisliste dd.klein { font-size: 1.125rem; }
+@media (max-width: 900px) { .sorglos__raster { grid-template-columns: 1fr; } .sorglos__bild { min-height: 0; aspect-ratio: 16 / 10; } }
+
+/* ---------- 6 · Weitere Leistungen ---------- */
+.weitere { padding-block: var(--abstand); }
+.weitere__kopf { margin-bottom: clamp(28px, 4vw, 48px); display: grid; gap: 14px; max-width: 760px; }
+.leistung { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: var(--spalt); align-items: center; padding-block: clamp(24px, 3vw, 40px); border-top: 1px solid var(--fuge); }
+.leistung__bild { background: #fff; border-radius: 8px; aspect-ratio: 4 / 5; display: grid; place-items: center; overflow: hidden; }
+.leistung__bild img { width: 86%; height: 86%; object-fit: contain; }
+.leistung__text { display: grid; gap: 16px; }
+.leistung__marke { font-weight: 700; color: var(--mittel); }
+.abos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spalt); padding-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--fuge); }
+.abos__kopf { grid-column: 1 / -1; display: grid; gap: 10px; max-width: 720px; }
+.abos__kopf h3 { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.4rem); color: var(--blau); }
+.abo { display: grid; gap: 16px; align-content: start; justify-items: start; background: #fff; border: 1px solid var(--fuge); border-top: 4px solid var(--blau); border-radius: 10px; padding: clamp(22px, 2.4vw, 32px); }
+.abo h4 { margin: 0; font-size: 1.375rem; line-height: 1.15; color: var(--ink); }
+.abo__preis { color: var(--ink-2); }
+.abo__preis strong { font-size: 1.75rem; color: var(--blau); }
+.abo__klein { font-size: 0.9375rem; color: var(--ink-2); }
+@media (max-width: 760px) { .abos { grid-template-columns: 1fr; } }
+.leistung h3 { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.4rem); color: var(--blau); }
+.posten { background: #fff; border: 1px solid var(--fuge); border-radius: 8px; padding: 6px 20px; max-width: 560px; }
+.posten div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--alu-2); }
+.posten div:last-child { border-bottom: 0; }
+.posten .preis { font-weight: 700; font-size: 1.5rem; color: var(--blau); align-items: baseline; border-bottom: 2px solid var(--blau); }
+.posten .ja { color: var(--gut); font-weight: 600; }
+.posten .nein { color: var(--ink-2); }
+@media (max-width: 760px) { .leistung { grid-template-columns: 1fr; } .leistung__bild { aspect-ratio: 16 / 10; } }
+
+/* ---------- 7 · Ablauf ---------- */
+.ablauf { background: var(--alu-1); padding-block: var(--abstand); }
+.ablauf ol { list-style: none; padding: 0; margin-top: clamp(28px, 4vw, 48px); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 0; counter-reset: s; }
+.ablauf li { position: relative; padding: 34px 22px 0 0; display: grid; gap: 8px; align-content: start; counter-increment: s; }
+.ablauf li::before { content: counter(s); position: absolute; top: -18px; left: 0; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--blau); color: #fff; font-weight: 700; }
+.ablauf ol { position: relative; padding-top: 6px; }
+.ablauf ol::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: calc(var(--bt) * 1.5); background: linear-gradient(var(--blau) 0 33.4%, var(--mittel) 33.4% 66.7%, var(--hell) 66.7% 100%); }
+.ablauf li::before { top: -12px; box-shadow: 0 0 0 4px var(--alu-1); }
+.ablauf h3 { font-size: 1.375rem; color: var(--blau); }
+@media (max-width: 900px) { .ablauf ol { grid-template-columns: 1fr 1fr; row-gap: 40px; } }
+@media (max-width: 520px) { .ablauf ol { grid-template-columns: 1fr; } }
+
+/* ---------- 8 · Fragen ---------- */
+.fragen { padding-block: var(--abstand); }
+.fragen__raster { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: var(--spalt); }
+.fragen details { border-top: 1px solid var(--fuge); }
+.fragen details:last-child { border-bottom: 1px solid var(--fuge); }
+.fragen summary { cursor: pointer; list-style: none; display: flex; justify-content: space-between; gap: 16px; padding: 18px 0; font-weight: 600; font-size: 1.1875rem; color: var(--blau); }
+.fragen summary::-webkit-details-marker { display: none; }
+.fragen summary::after { content: "+"; font-size: 1.5rem; line-height: 1; color: var(--mittel); transition: transform 300ms var(--ease); }
+.fragen details[open] summary::after { transform: rotate(45deg); }
+.fragen details p { padding: 0 0 20px; color: var(--ink-2); max-width: 40em; }
+@media (max-width: 900px) { .fragen__raster { grid-template-columns: 1fr; } }
+
+/* ---------- 9 · Kontakt ---------- */
+.kontakt { background: var(--nacht); color: #fff; padding-block: var(--abstand); }
+.kontakt__raster { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: var(--spalt); align-items: start; }
+.kontakt__info { display: grid; gap: 22px; align-content: start; }
+.kontakt .lead { color: var(--auf-blau); }
+.kontakt__lieber { color: var(--hell); font-weight: 600; }
+.kontakt__nummer { display: block; font-size: clamp(2.2rem, 1.4rem + 2.6vw, 3.6rem); font-weight: 700; color: #fff; text-decoration: none; line-height: 1.05; margin-top: 4px; }
+.kontakt dl { display: grid; gap: 14px; padding-top: 22px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.kontakt dt { color: var(--hell); font-weight: 600; font-size: 0.9375rem; }
+.kontakt dd { margin: 0; }
+.kontakt__info a { color: #fff; }
+@media (max-width: 900px) { .kontakt__raster { grid-template-columns: 1fr; } }
+
+/* Formular */
+.formular { background: #fff; color: var(--ink); border-radius: 12px; padding: clamp(22px, 3vw, 40px); display: grid; gap: 20px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); position: relative; overflow: hidden; }
+.formular::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: var(--bt); background: linear-gradient(90deg, var(--blau) 0 33.4%, var(--mittel) 33.4% 66.7%, var(--hell) 66.7% 100%); }
+.formular h3 { font-size: clamp(1.5rem, 1.2rem + 0.9vw, 2rem); color: var(--blau); }
+.formular fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+.formular legend, .feld label { display: block; font-weight: 600; font-size: 1rem; margin-bottom: 8px; padding: 0; }
+.frei { font-weight: 400; color: var(--ink-2); }
+.wahl__reihe { display: flex; flex-wrap: wrap; gap: 8px; }
+.wahl label { position: relative; cursor: pointer; }
+.wahl input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+.wahl span { display: inline-flex; align-items: center; min-height: 46px; padding: 10px 16px; border: 1.5px solid var(--fuge); border-radius: 999px; font-weight: 600; font-size: 1rem; background: #fff; transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease; }
+.wahl label:hover span { border-color: var(--mittel); }
+.wahl input:checked + span { background: var(--wahl); border-color: var(--blau); color: var(--blau); box-shadow: inset 0 0 0 1px var(--blau); }
+.wahl input:focus-visible + span { outline: 3px solid var(--blau); outline-offset: 2px; }
+.wahl--klein span { min-height: 42px; padding: 8px 14px; font-size: 0.9375rem; }
+.feld-reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.feld input, .feld select, .feld textarea { width: 100%; min-height: 50px; padding: 12px 14px; font: inherit; font-size: 1.0625rem; color: var(--ink); background: var(--alu-0); border: 1.5px solid var(--fuge); border-radius: var(--radius); transition: border-color 160ms ease, background-color 160ms ease; }
+.feld textarea { min-height: 96px; resize: vertical; }
+.feld input:focus, .feld select:focus, .feld textarea:focus { outline: none; border-color: var(--blau); background: #fff; box-shadow: 0 0 0 3px var(--wahl); }
+.feld [aria-invalid="true"] { border-color: #b3261e; background: #fdf3f2; }
+.formular__fehler { color: #b3261e; font-weight: 600; }
+.formular__fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.formular__hinweis { color: var(--ink-2); font-size: 0.9375rem; }
+.formular__danke { display: grid; gap: 8px; padding: 18px 20px; border-radius: 8px; background: #e7f2ea; color: #14482a; }
+.formular__danke strong { font-size: 1.25rem; }
+.formular.gesendet > :not(h3):not(.formular__danke) { display: none; }
+@media (max-width: 560px) { .feld-reihe { grid-template-columns: 1fr; } .formular__fuss .knopf { width: 100%; } }
+
+.fuss { background: #04111f; color: #9fb2c6; font-size: 0.875rem; padding-block: 28px 110px; }
+.fuss .innen { display: grid; gap: 8px; }
+.fuss strong { color: #fff; }
+
+/* ---------- Handy-Leiste ---------- */
+.handy-leiste { display: none; }
+@media (max-width: 760px) {
+  .handy-leiste { display: grid; grid-template-columns: 1fr 1.5fr; gap: 8px; position: fixed; z-index: 55; left: 0; right: 0; bottom: 0; padding: 8px 10px calc(8px + env(safe-area-inset-bottom)); background: var(--blau); }
+  .handy-leiste a { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: var(--radius); font-weight: 700; text-decoration: none; }
+  .handy-leiste a:first-child { color: #fff; border: 1.5px solid var(--hell); }
+  .handy-leiste a:last-child { background: #fff; color: var(--blau); }
+  .held { min-height: calc(100svh - var(--kopf)); }
+  .held__bild img { object-position: 62% 50%; }
+  .held::before { background: linear-gradient(0deg, #161618 0%, rgba(18, 20, 24, .88) 46%, rgba(10, 18, 28, .25) 78%, rgba(5, 15, 28, .1) 100%); }
+  .held__innen { padding-top: 34vh; }
+  .held__text { gap: 18px; }
+  .held__text .aktion { display: none; }
+  .held__belege ul { gap: 8px 18px; font-size: 0.9375rem; }
+}
+
+/* sanftes Einblenden beim Scrollen */
+@media (prefers-reduced-motion: no-preference) {
+  .zeig { opacity: 0; transform: translateY(24px); transition: opacity 800ms var(--ease), transform 900ms var(--ease); }
+  .zeig.da { opacity: 1; transform: none; }
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-pfeil" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-tel" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-preis" viewBox="0 0 24 24"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><circle cx="7.5" cy="7.5" r="1.5"/></symbol>
+  <symbol id="i-tropfen" viewBox="0 0 24 24"><path d="M12 2.7s6 6.4 6 11a6 6 0 0 1-12 0c0-4.6 6-11 6-11z"/></symbol>
+  <symbol id="i-werkzeug" viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0 5 5L22 13.6 13.6 22l-2.3-2.3a4 4 0 0 0-5-5L2 10.4 10.4 2l2.3 2.3a4 4 0 0 0 2 2z"/></symbol>
+</svg>
+
+<div class="steuer" role="note">Designbeispiel · Entwurf zur Ansicht</div>
+
+<header class="kopf">
+  <div class="innen kopf__innen">
+    <a class="marke" href="#" aria-label="ep-group Haustechnik, Startseite"><img src="bilder/logo-ep-group-haustechnik.svg" width="51" height="46" alt="ep-group Haustechnik"></a>
+    <span class="etikett">Designbeispiel</span>
+    <nav class="menue" aria-label="Hauptmenü">
+      <a href="#kalk">Kalk im Boiler</a><a href="#entkalkung">Entkalkung &amp; Preise</a><a href="#sorglos">Sorglos-Paket</a><a href="#weitere">Weitere Leistungen</a><a href="#kontakt">Kontakt</a>
+      <a class="tel" href="tel:+41848100908"><svg class="icon" aria-hidden="true"><use href="#i-tel"/></svg><span>0848&nbsp;10&nbsp;09&nbsp;08</span></a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- 1 · Hero -->
+<section class="held dunkel" aria-labelledby="titel">
+  <picture class="held__bild">
+    <source media="(max-width: 760px)" srcset="bilder/hero-handy.webp">
+    <img src="bilder/hero-2400.webp" width="2400" height="1029" alt="Ein Techniker hält einen ausgebauten Heizstab, der dick mit Kalk überzogen ist, vor dem geöffneten Boiler." fetchpriority="high">
+  </picture>
+  <div class="innen held__innen">
+    <div class="held__text">
+      <h1 id="titel">Wie lange hält Ihr Boiler den Kalk noch aus?</h1>
+      <p class="lead">Kalk legt sich um den Heizstab. Ihr Boiler braucht mehr Energie und heizt länger – bis der Heizstab durchbrennt und das Warmwasser ausbleibt. Wir entkalken Ihren Boiler rechtzeitig, mechanisch oder chemisch.</p>
+      <div class="aktion">
+        <a class="k-a" href="#entkalkung"><span class="wasser" aria-hidden="true"><span class="welle welle--hinten"></span><span class="welle welle--vorne"></span></span><span class="glas" aria-hidden="true"></span><span class="txt">Jetzt Entkalkung anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></span></a>
+        <a class="tel-link" href="tel:+41848100908"><svg class="icon" aria-hidden="true"><use href="#i-tel"/></svg>oder anrufen: <strong class="nw">0848 10 09 08</strong></a>
+      </div>
+      <p class="leise">Noch nicht so weit? <a href="#anfrage" data-art="unterlagen">Fordern Sie zuerst Unterlagen an.</a></p>
+    </div>
+    <div class="held__belege">
+      <ul>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-preis"/></svg>Festpreis CHF 520.– bis 500 Liter</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>Mechanisch oder chemisch</li>
+        <li><svg class="icon" aria-hidden="true"><use href="#i-tropfen"/></svg>Über 30 Jahre Erfahrung mit Wasser</li>
+      </ul>
+      <span class="symbol">Symbolbild</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Scroll-Film -->
+<section class="film" id="kalk" aria-label="Was Kalk mit dem Heizstab macht" data-anzahl="97" data-pfad="film/f_">
+  <div class="film__buehne">
+    <div class="film__ersatz" aria-hidden="true">
+      <img src="bilder/01-heizstab-sauber.webp" width="1600" height="905" alt="">
+      <img src="bilder/02-heizstab-verkalkt.webp" width="1600" height="905" alt="">
+    </div>
+    <canvas aria-hidden="true"></canvas>
+    <div class="kapitel" data-ab="0" data-bis="0.3"><span class="kapitel__nr">1 / 3</span><h2>Hartes Wasser hinterlässt Kalk.</h2><p>Je wärmer das Wasser, desto mehr Kalk setzt sich am Heizstab fest. Ist es zu kühl, können sich Legionellen vermehren. Darum prüfen wir den Thermostat am Heizstab und stellen Ihren Boiler auf die richtige Temperatur ein: warm genug gegen Legionellen, nicht so heiss, dass sich unnötig Kalk ansetzt.</p></div>
+    <div class="kapitel" data-ab="0.3" data-bis="0.6"><span class="kapitel__nr">2 / 3</span><h2>Kalk isoliert.</h2><p>Die Wärme muss zuerst durch den Kalk. Ihr Boiler braucht mehr Energie und heizt länger.</p></div>
+    <div class="kapitel" data-ab="0.6" data-bis="1.01"><span class="kapitel__nr">3 / 3</span><h2>Bis er durchbrennt.</h2><p>Die Hitze staut sich im Heizstab. Der Überhitzungsschutz schaltet ab, oder der Heizstab brennt durch. Was bleibt, ist kaltes Wasser.</p></div>
+    <div class="film__fortschritt" aria-hidden="true"><span></span></div>
+    <span class="symbol film__symbol">Symbolbild</span>
+  </div>
+</section>
+
+<!-- 3 · Und im Boiler? -->
+<section class="boiler dunkel" aria-labelledby="t-boiler">
+  <div class="innen">
+    <div class="boiler__raster">
+      <div class="boiler__bilder" aria-hidden="true">
+        <img src="bilder/03-boiler-offen.webp" width="1600" height="905" alt="">
+        <img src="bilder/04-rost.webp" width="1600" height="905" alt="">
+        <span class="symbol">Symbolbild</span>
+      </div>
+      <div class="schritte">
+        <div class="boiler__kopf zeig">
+          <h2 class="h2" id="t-boiler">Und im Boiler selbst?</h2>
+          <p class="lead">Aussen hui, innen pfui.</p>
+        </div>
+        <article class="schritt" data-schritt="0">
+          <img class="schritt__mobil" src="bilder/03-boiler-offen.webp" width="1600" height="905" alt="Blick durch die offene Revisionsöffnung: Der Boden des Boilers ist voller Kalkplatten." loading="lazy">
+          <span class="schritt__nr">1</span>
+          <h3>Kalk sammelt sich am Boden.</h3>
+          <p>Der Kalk löst sich vom Heizstab und fällt nach unten. Dort nimmt er Platz weg und kann den Kaltwasser-Einlauf zusetzen. Dann fliesst weniger Wasser nach, und Ihr Warmwasser verliert Druck.</p>
+        </article>
+        <article class="schritt" data-schritt="1">
+          <span class="schritt__nr">2</span>
+          <h3>Im Kalkschlamm finden Keime Halt.</h3>
+          <p>Unten im Boiler ist das Wasser kühler als oben. Im Schlamm am Boden können sich Bakterien vermehren, im schlimmsten Fall Legionellen. Darum gehört der Schlamm regelmässig raus.</p>
+        </article>
+        <article class="schritt" data-schritt="2">
+          <img class="schritt__mobil" src="bilder/04-rost.webp" width="1600" height="905" alt="Boden eines alten Boilers mit Rostflecken und Kalk auf der beschädigten Emaillierung." loading="lazy">
+          <span class="schritt__nr">3</span>
+          <h3>Rost frisst sich durch.</h3>
+          <p>Wo die Emaillierung feine Risse hat, schützt nur noch die Schutzanode. Ist sie verbraucht, setzt Rost an und frisst sich durch den Stahl, bis zum Lochfrass. Dann ist der Boiler undicht. Bei der mechanischen Entkalkung prüfen wir darum auch die Anode.</p>
+        </article>
+      </div>
+    </div>
+    <div class="boiler__schluss zeig">
+      <div class="boiler__schluss-text"><p>Darum entkalken wir rechtzeitig.</p><span class="knopf__neben">Mechanisch zum Festpreis von CHF 520.– bis 500 Liter, chemisch nach Offerte.</span></div>
+      <a class="k-b" href="#entkalkung"><span class="glanz" aria-hidden="true"></span><i style="--x:14%;--g:6px;--d:4.2s;--v:0s"></i><i style="--x:31%;--g:4px;--d:3.4s;--v:1.3s"></i><i style="--x:52%;--g:7px;--d:4.8s;--v:.6s"></i><i style="--x:70%;--g:5px;--d:3.8s;--v:2.1s"></i><i style="--x:86%;--g:4px;--d:4.4s;--v:1.7s"></i><span class="txt">Jetzt Entkalkung anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></span></a>
+    </div>
+  </div>
+</section>
+<div class="band" aria-hidden="true"></div>
+
+<!-- 4 · Zwei Wege -->
+<section class="wege" id="entkalkung" aria-labelledby="t-wege">
+  <div class="innen">
+    <div class="wege__kopf zeig">
+      <h2 class="h2" id="t-wege">Zwei Wege zum kalkfreien Boiler</h2>
+      <p class="lead">Welcher Weg passt, hängt davon ab, wie Ihr Boiler gebaut ist. Das klären wir mit Ihnen, bevor wir anfangen.</p>
+    </div>
+    <div class="wege__raster">
+      <article class="weg zeig">
+        <div class="weg__bild"><img src="bilder/05-mechanisch-haende.webp" width="922" height="615" alt="Hände in Arbeitshandschuhen schaufeln Kalkbrocken aus der offenen Revisionsöffnung eines Boilers in einen Kübel." loading="lazy"><span class="nachweis">Symbolbild</span></div>
+        <div class="weg__inhalt">
+          <h3>Mechanische Entkalkung</h3>
+          <p class="weg__fuer">Für Boiler mit Revisionsöffnung</p>
+          <ul class="haken">
+            <li>Wir öffnen den Boiler und reinigen den Innenkessel von Hand.</li>
+            <li>Wir prüfen die Schutzanode. Eine leicht angefressene Anode arbeitet erst richtig. Ist sie verbraucht, setzen wir eine neue ein.</li>
+            <li>Wir prüfen Sicherheitsventil und Druckreduzierventil und stellen den Thermostat richtig ein.</li>
+          </ul>
+          <dl class="preisliste">
+            <div><dt>Boiler bis 500 Liter</dt><dd>CHF 520.–</dd></div>
+            <div><dt>über 500 Liter</dt><dd>CHF 690.–</dd></div>
+            <small>Festpreise inkl. MwSt. Alles inbegriffen: Anfahrt, neue Dichtung, Entsorgung des Kalks und eine neue Anode, wenn sie nötig ist.</small>
+          </dl>
+          <a class="knopf" href="#anfrage" data-leistung="mechanisch">Mechanische Entkalkung anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </div>
+      </article>
+      <article class="weg zeig">
+        <div class="weg__bild"><img src="bilder/06-chemisch-haende.webp" width="944" height="629" alt="Entkalkungspumpe mit Schläuchen an den Wasseranschlüssen unter einem Boiler; eine Hand im Handschuh bedient die Pumpe." loading="lazy"><span class="nachweis">Symbolbild</span></div>
+        <div class="weg__inhalt">
+          <h3>Chemische Entkalkung</h3>
+          <p class="weg__fuer">Für Boiler ohne Revisionsöffnung oder Flansch</p>
+          <ul class="haken">
+            <li>Ein metallschonendes, giftfreies Kalklösemittel fliesst über den Wassereinlauf in den Boiler.</li>
+            <li>Es wirkt 4 bis 8 Stunden, je nachdem, wie viel Kalk gelöst werden muss.</li>
+            <li>Danach spülen wir den Boiler mit Frischwasser und neutralisieren ihn. Es bleiben keine Säurereste zurück.</li>
+            <li>Auch hier prüfen wir Sicherheitsventil, Druckreduzierventil und Thermostat.</li>
+          </ul>
+          <div class="offerte">
+            <strong>Preis nach Offerte</strong>
+            <p>Der Aufwand hängt von der Grösse Ihres Boilers und der Menge Kalklöser ab. Sie erhalten vorher eine Offerte.</p>
+          </div>
+          <a class="knopf" href="#anfrage" data-leistung="chemisch">Chemische Entkalkung anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · Sorglos-Paket -->
+<section class="sorglos dunkel" id="sorglos" aria-labelledby="t-sorglos">
+  <div class="band" aria-hidden="true"></div>
+  <div class="sorglos__raster">
+    <div class="sorglos__bild"><img src="bilder/07-ventile.webp" width="1600" height="904" alt="Wasserfilter, Druckreduzierventil und Absperrventile an der Leitung über einem Boiler; eine Hand im Handschuh dreht ein Absperrventil." loading="lazy"><span class="nachweis">Symbolbild</span></div>
+    <div class="sorglos__inhalt zeig">
+      <span class="sorglos__marke">Alles in einem Termin</span>
+      <h2 class="h2" id="t-sorglos">Sorglos-Paket Boiler</h2>
+      <p class="lead">Wir entkalken Ihren Boiler und prüfen gleich alles, was rundherum dazugehört.</p>
+      <ul class="haken">
+        <li>Boiler-Entkalkung, alles inbegriffen</li>
+        <li>Sicherheitsventil und Druckreduzierventil prüfen</li>
+        <li>Wasserfilter: neue Kartusche und Dichtung, Filter säubern</li>
+        <li>Absperrventile prüfen und bei Bedarf wieder gängig machen</li>
+      </ul>
+      <dl class="preisliste">
+        <div><dt>Boiler bis 500 Liter</dt><dd>CHF 670.–</dd></div>
+        <div><dt>über 500 Liter</dt><dd>CHF 840.–</dd></div>
+        <div><dt>mit chemischer Entkalkung</dt><dd class="klein">Offerte + CHF 150.–</dd></div>
+        <small>Festpreise inkl. MwSt. Gegenüber der Entkalkung allein kommen Filterkartusche, Dichtung und die Absperrventile dazu: CHF 150.– mehr.</small>
+      </dl>
+      <div><a class="knopf knopf--hell" href="#anfrage" data-leistung="sorglos">Sorglos-Paket anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · Weitere Leistungen -->
+<section class="weitere" id="weitere" aria-labelledby="t-weitere">
+  <div class="innen">
+    <div class="weitere__kopf zeig">
+      <h2 class="h2" id="t-weitere">Weiteres für Ihr Wasser</h2>
+      <p class="lead">Dazu bieten wir Ihnen den kompletten Service im Bereich Sanitär und Heizung.</p>
+    </div>
+    <article class="leistung zeig">
+      <div class="leistung__bild"><img src="bilder/enthaertungsanlage-quellmatic-30.png" width="600" height="600" alt="Enthärtungsanlage Quellmatic 30" loading="lazy"></div>
+      <div class="leistung__text">
+        <p class="leistung__marke">Enthärtungsanlage Quellmatic 30</p>
+        <h3>Weiches Wasser für Bad und Küche</h3>
+        <p>Die Anlage nimmt Ihrem Trinkwasser den Kalk. Auf Glas, Fliesen und Armaturen bleiben deutlich weniger Kalkflecken. Die Sparbesalzung braucht im Schnitt 20–30 % weniger Salz.</p>
+        <div class="posten">
+          <div class="preis"><span>Preis, komplett montiert</span><span>CHF 3'100.–</span></div>
+          <div><span>Lieferung und Montage</span><span class="ja">inbegriffen</span></div>
+          <div><span>Anschlussmaterial und Bypass</span><span class="ja">inbegriffen</span></div>
+          <div><span>Regeneriersalz und Set für Wasserhärtemessung</span><span class="ja">inbegriffen</span></div>
+          <div><span>Inbetriebnahme und Kontrollheft</span><span class="ja">inbegriffen</span></div>
+          <div><span>Service nach einem Jahr</span><span class="ja">inbegriffen</span></div>
+          <div><span>Mehrwertsteuer</span><span class="ja">inbegriffen</span></div>
+        </div>
+        <div><a class="knopf knopf--rand" href="#anfrage" data-leistung="enthaertung">Enthärtungsanlage anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a></div>
+      </div>
+    </article>
+    <article class="leistung zeig">
+      <div class="leistung__bild"><img src="bilder/waermepumpe-stiebel-wwk-300.png" width="600" height="600" alt="Warmwasser-Wärmepumpe STIEBEL ELTRON WWK 300 CH" loading="lazy"></div>
+      <div class="leistung__text">
+        <p class="leistung__marke">Warmwasser-Wärmepumpe STIEBEL ELTRON WWK 300 CH</p>
+        <h3>Bis zu 75 % weniger Energiekosten fürs Warmwasser</h3>
+        <p>Muss Ihr Boiler ersetzt werden, bereitet die Wärmepumpe 300 Liter Warmwasser hocheffizient auf, leise und einfach zu bedienen. Im Keller entfeuchtet sie nebenbei die Räume.</p>
+        <div class="posten">
+          <div class="preis"><span>Preis Gerät</span><span>CHF 4'100.–</span></div>
+          <div><span>Mehrwertsteuer</span><span class="ja">inbegriffen</span></div>
+          <div><span>Montage</span><span class="nein">nicht inbegriffen</span></div>
+          <div><span>Förderbeiträge</span><span class="nein">je nach Kanton, bitte nachfragen</span></div>
+        </div>
+        <div><a class="knopf knopf--rand" href="#anfrage" data-leistung="waermepumpe">Wärmepumpe anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a></div>
+      </div>
+    </article>
+    <div class="abos" id="abos">
+      <div class="abos__kopf zeig">
+        <h3>Wartung im Abo</h3>
+        <p>Wir denken an den Termin und melden uns bei Ihnen. Sie müssen nichts mehr im Kopf behalten.</p>
+      </div>
+      <article class="abo zeig">
+        <h4>Wartungsabo Enthärtungsanlage</h4>
+        <p class="abo__preis"><strong>CHF 350.–</strong> pro Jahr</p>
+        <ul class="haken">
+          <li>Jährliche Wartung mit Reinigung und Desinfektion</li>
+          <li>Härte messen und Anlage richtig einstellen</li>
+          <li>Dichtheit und Funktion prüfen, Eintrag ins Kontrollheft</li>
+          <li>Ein Sack Regeneriersalz nachgefüllt</li>
+        </ul>
+        <p class="abo__klein">Inkl. Anfahrt und MwSt., Ersatzteile nach Aufwand. Nach SVGW kontrollieren Sie selbst alle 2 Monate Salz und Dichtheit. Eine Fachperson wartet die Anlage einmal im Jahr.</p>
+        <a class="knopf knopf--rand" href="#anfrage" data-leistung="abo-enthaerter">Abo anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </article>
+      <article class="abo zeig">
+        <h4>Filter-Abo</h4>
+        <p class="abo__preis"><strong>CHF 190.–</strong> pro Jahr</p>
+        <ul class="haken">
+          <li>Einmal im Jahr neue Filterkartusche und Dichtung</li>
+          <li>Filtergehäuse reinigen und auf Dichtheit prüfen</li>
+          <li>Anfahrt inbegriffen</li>
+        </ul>
+        <p class="abo__klein">Inkl. MwSt. Die SVGW empfiehlt, die Kartusche alle 6 Monate zu wechseln. Auf Wunsch kommen wir zweimal im Jahr. Im gleichen Termin wie eine Entkalkung oder Enthärter-Wartung kostet der Wechsel nur CHF 90.–.</p>
+        <a class="knopf knopf--rand" href="#anfrage" data-leistung="abo-filter">Abo anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Ablauf -->
+<section class="ablauf" aria-labelledby="t-ablauf">
+  <div class="innen">
+    <h2 class="h2 zeig" id="t-ablauf">So läuft es ab</h2>
+    <ol>
+      <li class="zeig"><h3>Anfragen</h3><p>Rufen Sie an oder schreiben Sie uns. Möchten Sie zuerst nur lesen, schicken wir Ihnen Unterlagen.</p></li>
+      <li class="zeig"><h3>Beraten</h3><p>Unsere Techniker klären mit Ihnen, ob Ihr Boiler mechanisch oder chemisch entkalkt wird, und vereinbaren einen Termin.</p></li>
+      <li class="zeig"><h3>Entkalken</h3><p>Mechanisch zum Festpreis oder chemisch nach Offerte. Eine chemische Entkalkung dauert 4 bis 8 Stunden.</p></li>
+      <li class="zeig"><h3>Service</h3><p>Wir führen sämtliche Service-Arbeiten durch, auf Wunsch gleich mit dem Sorglos-Paket oder im Wartungsabo.</p></li>
+    </ol>
+  </div>
+</section>
+
+<!-- 8 · Fragen -->
+<section class="fragen" aria-labelledby="t-fragen">
+  <div class="innen fragen__raster">
+    <div class="zeig"><h2 class="h2" id="t-fragen">Häufige Fragen</h2><p class="lead" style="margin-top:14px">Ihre Frage ist nicht dabei? Rufen Sie an: <a class="nw" href="tel:+41848100908"><strong>0848 10 09 08</strong></a></p></div>
+    <div>
+      <details><summary>Wie merke ich, dass mein Boiler verkalkt ist?</summary><p>Oft erst spät: Das Wasser wird langsamer warm, oder es bleibt auf einmal kalt. Sicher zeigt es erst der Blick in den Boiler.</p></details>
+      <details><summary>Wie oft sollte ein Boiler entkalkt werden?</summary><p>Das hängt von Ihrem Wasser ab: wie hart und wie aggressiv es ist, wie viel Sie brauchen und auf welche Temperatur der Boiler eingestellt ist. Je höher die Temperatur, desto mehr Kalk bildet sich.</p></details>
+      <details><summary>Mechanisch oder chemisch – was passt zu meinem Boiler?</summary><p>Boiler ohne Revisionsöffnung oder Flansch werden chemisch entkalkt. Bei den anderen reinigen wir den Innenkessel mechanisch und wechseln dabei verbrauchte Anoden aus.</p></details>
+      <details><summary>Wie lange dauert eine chemische Entkalkung?</summary><p>4 bis 8 Stunden, je nachdem, wie viel Kalk gelöst werden muss. Danach wird der Boiler mit Frischwasser gespült und neutralisiert.</p></details>
+      <details><summary>Auf welche Temperatur soll ich meinen Boiler stellen?</summary><p>In Gebieten mit sehr hartem Wasser am besten auf 58 °C. Je höher die Temperatur, desto mehr Kalk bildet sich und desto mehr Energie braucht der Boiler.</p></details>
+      <details><summary>Was ist im Festpreis der Entkalkung inbegriffen?</summary><p>Anfahrt, Arbeit, eine neue Dichtung, die Entsorgung des Kalks und die Prüfung von Sicherheitsventil, Druckreduzierventil und Thermostat. Auch eine neue Schutzanode ist inbegriffen, wenn die alte verbraucht ist. Eine leicht angefressene Anode lassen wir drin, denn sie arbeitet erst dann richtig.</p></details>
+      <details><summary>Wie oft müssen Wasserfilter und Enthärtungsanlage gewartet werden?</summary><p>Die SVGW empfiehlt, die Filterkartusche alle 6 Monate zu wechseln. Bei einer Enthärtungsanlage kontrollieren Sie selbst alle 2 Monate Salz und Dichtheit, und eine Fachperson wartet sie einmal im Jahr. Mit unseren Abos denken wir für Sie daran.</p></details>
+      <details><summary>Was ist im Sorglos-Paket enthalten?</summary><p>Die Boiler-Entkalkung mit allem, was dazugehört, dazu eine neue Kartusche und Dichtung für Ihren Wasserfilter und die Reinigung des Filters. Die Absperrventile prüfen wir und machen sie bei Bedarf wieder gängig. Das Paket kostet CHF 150.– mehr als die Entkalkung allein: CHF 670.– für Boiler bis 500 Liter.</p></details>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · Kontakt -->
+<section class="kontakt dunkel" id="kontakt" aria-labelledby="t-kontakt">
+  <div class="innen kontakt__raster">
+    <div class="kontakt__info zeig">
+      <h2 class="h2" id="t-kontakt">Termin oder Unterlagen anfragen</h2>
+      <p class="lead">Sagen Sie uns, wie gross Ihr Boiler ist. Den Rest klären wir mit Ihnen.</p>
+      <div>
+        <p class="kontakt__lieber">Lieber gleich telefonieren?</p>
+        <a class="kontakt__nummer nw" href="tel:+41848100908">0848 10 09 08</a>
+      </div>
+      <dl>
+        <div><dt>Büro Haustechnik</dt><dd><a href="tel:+41718468810">071 846 88 10</a></dd></div>
+        <div><dt>E-Mail</dt><dd><a href="mailto:service@ep-group.ch">service@ep-group.ch</a></dd></div>
+        <div><dt>Adresse</dt><dd>Engeli &amp; Partner, Haustechnik<br>Bahnhofstrasse 17 – 19, 9326 Horn TG<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Bahnhofstrasse%2017%2C%209326%20Horn">In Google Maps öffnen</a></dd></div>
+        <div><dt>Bürozeiten (Empfang ep-group)</dt><dd>Montag – Freitag<br><span class="nw">08:00 – 12:00</span> und <span class="nw">13:30 – 17:00</span></dd></div>
+      </dl>
+    </div>
+
+    <form class="formular zeig" id="anfrage" method="post" action="#" novalidate aria-labelledby="t-formular">
+      <h3 id="t-formular">Anfrage</h3>
+      <fieldset class="wahl">
+        <legend>Was möchten Sie?</legend>
+        <div class="wahl__reihe">
+          <label><input type="radio" name="art" value="termin" checked><span>Termin vereinbaren</span></label>
+          <label><input type="radio" name="art" value="unterlagen"><span>Zuerst Unterlagen erhalten</span></label>
+        </div>
+      </fieldset>
+      <div class="feld">
+        <label for="f-leistung">Worum geht es?</label>
+        <select id="f-leistung" name="leistung">
+          <option value="mechanisch">Mechanische Entkalkung</option>
+          <option value="chemisch">Chemische Entkalkung</option>
+          <option value="sorglos">Sorglos-Paket Boiler</option>
+          <option value="enthaertung">Enthärtungsanlage</option>
+          <option value="abo-enthaerter">Wartungsabo Enthärtungsanlage</option>
+          <option value="abo-filter">Filter-Abo</option>
+          <option value="waermepumpe">Warmwasser-Wärmepumpe</option>
+          <option value="offen">Weiss ich noch nicht, bitte beraten</option>
+        </select>
+      </div>
+      <fieldset class="wahl wahl--klein" id="f-groesse">
+        <legend>Wie gross ist Ihr Boiler?</legend>
+        <div class="wahl__reihe">
+          <label><input type="radio" name="groesse" value="bis500"><span>bis 500 l</span></label>
+          <label><input type="radio" name="groesse" value="ueber500"><span>über 500 l</span></label>
+          <label><input type="radio" name="groesse" value="unbekannt"><span>weiss nicht</span></label>
+        </div>
+      </fieldset>
+      <div class="feld-reihe">
+        <div class="feld"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="feld"><label for="f-ort">PLZ und Ort</label><input id="f-ort" name="ort" autocomplete="address-level2" required></div>
+      </div>
+      <div class="feld-reihe">
+        <div class="feld"><label for="f-tel">Telefon <span class="frei" data-frei="tel" hidden>(freiwillig)</span></label><input id="f-tel" name="tel" type="tel" autocomplete="tel" required></div>
+        <div class="feld"><label for="f-mail">E-Mail <span class="frei" data-frei="mail">(freiwillig)</span></label><input id="f-mail" name="mail" type="email" autocomplete="email"></div>
+      </div>
+      <div class="feld"><label for="f-text">Nachricht <span class="frei">(freiwillig)</span></label><textarea id="f-text" name="text" rows="3" placeholder="Zum Beispiel: wann der Boiler zuletzt entkalkt wurde"></textarea></div>
+      <p class="formular__fehler" role="alert" hidden>Bitte füllen Sie die markierten Felder aus.</p>
+      <div class="formular__fuss">
+        <button class="knopf" type="submit">Anfrage senden<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></button>
+        <p class="formular__hinweis">Ihre Angaben nutzen wir nur für Ihre Anfrage.</p>
+      </div>
+      <div class="formular__danke" role="status" hidden>
+        <strong>Danke für Ihre Anfrage.</strong>
+        <p>Das ist ein Designbeispiel: Es wurde nichts gesendet. In der fertigen Seite geht Ihre Anfrage direkt an den Service von ep-group Haustechnik.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="fuss">
+  <div class="innen">
+    <p><strong>Designbeispiel</strong> von PaGe Studio: Entwurf für eine neue Website, nicht die offizielle Seite von ep-group Haustechnik. Das Anfrageformular sendet in diesem Entwurf nichts.</p>
+    <p>Bilder: Alle als «Symbolbild» markierten Bilder und der Heizstab-Film sind mit KI erzeugt (Higgsfield). Produktbilder von der bisherigen Website. Für die fertige Seite: echte Fotos aus eigenen Einsätzen.</p>
+  </div>
+</footer>
+
+<nav class="handy-leiste" aria-label="Schnellkontakt">
+  <a href="tel:+41848100908"><svg class="icon" aria-hidden="true"><use href="#i-tel"/></svg>Anrufen</a>
+  <a href="#anfrage">Entkalkung anfragen</a>
+</nav>
+
+<script>
+(function () {
+  var reduziert = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('nofx');
+
+  /* ---- Scroll-Film ---- */
+  var film = document.querySelector('.film');
+  var canvas = film.querySelector('canvas'), ctx = canvas.getContext('2d');
+  var ersatz = film.querySelector('.film__ersatz');
+  var kapitel = film.querySelectorAll('.kapitel');
+  var anzahl = +film.dataset.anzahl, pfad = film.dataset.pfad;
+  var bilder = [], ziel = 0, ist = 0, laeuft = false, sichtbar = false;
+
+  if (reduziert) {
+    film.classList.add('film--still');
+    ersatz.style.setProperty('--p', 1);
+  } else {
+    if (anzahl > 0) {
+      ersatz.hidden = true;
+      var reihenfolge = [];
+      [8, 4, 2, 1].forEach(function (s) { for (var i = 0; i < anzahl; i += s) if (reihenfolge.indexOf(i) < 0) reihenfolge.push(i); });
+      reihenfolge.forEach(function (i) { var img = new Image(); img.decoding = 'async'; img.src = pfad + String(i + 1).padStart(3, '0') + '.webp'; bilder[i] = img; });
+    } else { canvas.hidden = true; }
+    function groesse() { var r = canvas.getBoundingClientRect(), d = Math.min(devicePixelRatio || 1, 2); canvas.width = r.width * d; canvas.height = r.height * d; zeichne(true); }
+    function fortschritt() { var r = film.getBoundingClientRect(), h = film.offsetHeight - window.innerHeight; return Math.min(1, Math.max(0, -r.top / Math.max(1, h))); }
+    function naechstes(i) { for (var d = 0; d < anzahl; d++) { if (bilder[i - d] && bilder[i - d].complete && bilder[i - d].naturalWidth) return bilder[i - d]; if (bilder[i + d] && bilder[i + d].complete && bilder[i + d].naturalWidth) return bilder[i + d]; } return null; }
+    var letztes = -1;
+    function zeichne(zwang) {
+      film.style.setProperty('--p', ist.toFixed(4));
+      film.classList.toggle('fertig', ist > 0.97);
+      ersatz.style.setProperty('--p', Math.min(1, Math.max(0, (ist - 0.15) / 0.7)).toFixed(3));
+      kapitel.forEach(function (k) { k.classList.toggle('an', ist >= +k.dataset.ab && ist < +k.dataset.bis); });
+      if (!anzahl) return;
+      /* Film ist kurz vor dem Ende fertig, damit das letzte Kapitel kurz stehen bleibt */
+      var pos = Math.min(1, ist / 0.82) * (anzahl - 1);
+      if (Math.abs(pos - letztes) < 0.02 && !zwang) return;
+      var i0 = Math.floor(pos), t = pos - i0;
+      var img = naechstes(i0); if (!img) return; letztes = pos;
+      var img2 = t > 0.02 ? naechstes(Math.min(anzahl - 1, i0 + 1)) : null;
+      var cw = canvas.width, ch = canvas.height, iw = img.naturalWidth, ih = img.naturalHeight, handy = window.innerWidth < 761, s, x, y;
+      if (handy) { s = cw / iw; x = 0; y = ch * 0.34 - ih * s / 2; }
+      else { s = Math.min(cw * 0.7 / iw, ch * 0.96 / ih); x = cw - iw * s + cw * 0.02; y = (ch - ih * s) / 2; }
+      var w = iw * s, h = ih * s, bg = '22,22,24';
+      ctx.fillStyle = 'rgb(' + bg + ')'; ctx.fillRect(0, 0, cw, ch); ctx.drawImage(img, x, y, w, h);
+      /* weicher Übergang: das nächste Filmbild halb durchscheinend darüberlegen */
+      if (img2 && img2 !== img) { ctx.globalAlpha = t; ctx.drawImage(img2, x, y, w, h); ctx.globalAlpha = 1; }
+      /* Bildränder weich in den Hintergrund auslaufen lassen */
+      function verlauf(x0, y0, x1, y1, rx, ry, rw, rh) { var g = ctx.createLinearGradient(x0, y0, x1, y1); g.addColorStop(0, 'rgba(' + bg + ',1)'); g.addColorStop(1, 'rgba(' + bg + ',0)'); ctx.fillStyle = g; ctx.fillRect(rx, ry, rw, rh); }
+      verlauf(x, 0, x + w * 0.3, 0, x - 1, y, w * 0.3 + 1, h);
+      verlauf(0, y, 0, y + h * 0.2, x, y - 1, w, h * 0.2 + 1);
+      verlauf(0, y + h, 0, y + h * 0.8, x, y + h * 0.8, w, h * 0.2 + 1);
+      if (!handy) verlauf(x + w, 0, x + w * 0.9, 0, x + w * 0.9, y, w * 0.1 + 2, h);
+    }
+    function schritt() {
+      ziel = fortschritt(); ist += (ziel - ist) * 0.11;
+      if (Math.abs(ziel - ist) < 0.0005) ist = ziel;
+      zeichne(false);
+      if (sichtbar || Math.abs(ziel - ist) > 0.0005) requestAnimationFrame(schritt); else laeuft = false;
+    }
+    new IntersectionObserver(function (e) { sichtbar = e[0].isIntersecting; if (sichtbar && !laeuft) { laeuft = true; requestAnimationFrame(schritt); } }).observe(film);
+    addEventListener('resize', groesse); groesse();
+    if (anzahl) bilder[0].onload = function () { zeichne(true); };
+    ist = ziel = fortschritt(); zeichne(true);
+  }
+
+  /* ---- Im Boiler: Bilder blenden fliessend mit dem Scrollen über ---- */
+  var bRaster = document.querySelector('.boiler__raster');
+  var bImgs = bRaster.querySelectorAll('.boiler__bilder img'), bSchritte = bRaster.querySelectorAll('.schritt');
+  var bIst = 0, bLaeuft = false, bSichtbar = false;
+  function weich(t) { t = Math.min(1, Math.max(0, t)); return t * t * (3 - 2 * t); }
+  function bZiel() {
+    var v = innerHeight * 0.5, c = [];
+    bSchritte.forEach(function (s) { var r = s.getBoundingClientRect(); c.push(r.top + r.height / 2); });
+    if (v <= c[0]) return 0;
+    for (var k = 0; k < c.length - 1; k++) if (v < c[k + 1]) return k + (v - c[k]) / (c[k + 1] - c[k]);
+    return c.length - 1;
+  }
+  function bZeichne() {
+    var p1 = weich(bIst), p2 = weich(bIst - 1);
+    /* Bild 1 fährt langsam hinunter zum Boden, Bild 2 (Rost) blendet weich darüber */
+    bImgs[0].style.transform = 'scale(' + (1.04 + 0.16 * p1).toFixed(4) + ') translateY(' + (-6 * p1).toFixed(2) + '%)';
+    bImgs[1].style.opacity = p2.toFixed(3);
+    bImgs[1].style.transform = 'scale(' + (1.08 - 0.08 * p2).toFixed(4) + ')';
+    bSchritte.forEach(function (s, k) { s.style.setProperty('--o', (0.3 + 0.7 * weich(1 - Math.abs(bIst - k))).toFixed(3)); });
+  }
+  function bSchritt() {
+    var z = bZiel(); bIst += reduziert ? (z - bIst) : (z - bIst) * 0.12;
+    if (Math.abs(z - bIst) < 0.001) bIst = z;
+    bZeichne();
+    if (bSichtbar || Math.abs(z - bIst) > 0.001) requestAnimationFrame(bSchritt); else bLaeuft = false;
+  }
+  new IntersectionObserver(function (e) { bSichtbar = e[0].isIntersecting; if (bSichtbar && !bLaeuft) { bLaeuft = true; requestAnimationFrame(bSchritt); } }).observe(bRaster);
+  bIst = bZiel(); bZeichne();
+
+  /* ---- Anfrage-Formular (Designbeispiel: sendet nichts) ---- */
+  var form = document.getElementById('anfrage');
+  var fTel = form.querySelector('#f-tel'), fMail = form.querySelector('#f-mail');
+  function artSetzen() {
+    var unterlagen = form.elements.art.value === 'unterlagen';
+    fTel.required = !unterlagen; fMail.required = unterlagen;
+    form.querySelector('[data-frei="tel"]').hidden = !unterlagen;
+    form.querySelector('[data-frei="mail"]').hidden = unterlagen;
+  }
+  function pruefe(feld) {
+    var ok = feld.checkValidity() && (!feld.required || feld.value.trim() !== '');
+    feld.setAttribute('aria-invalid', ok ? 'false' : 'true');
+    return ok;
+  }
+  form.addEventListener('change', function (e) { if (e.target.name === 'art') artSetzen(); });
+  form.addEventListener('input', function (e) { if (e.target.getAttribute('aria-invalid') === 'true') pruefe(e.target); });
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var erstes = null;
+    [form.querySelector('#f-name'), form.querySelector('#f-ort'), fTel, fMail].forEach(function (f) { if (!pruefe(f) && !erstes) erstes = f; });
+    form.querySelector('.formular__fehler').hidden = !erstes;
+    if (erstes) { erstes.focus(); return; }
+    form.classList.add('gesendet');
+    form.querySelector('.formular__danke').hidden = false;
+  });
+  /* Knöpfe auf der Seite füllen das Formular passend vor */
+  document.querySelectorAll('a[data-leistung], a[data-art]').forEach(function (a) {
+    a.addEventListener('click', function () {
+      if (a.dataset.leistung) form.elements.leistung.value = a.dataset.leistung;
+      if (a.dataset.art) form.elements.art.value = a.dataset.art;
+      artSetzen();
+    });
+  });
+  artSetzen();
+
+  /* ---- Einblenden ---- */
+  if (!reduziert && 'IntersectionObserver' in window) {
+    var zo = new IntersectionObserver(function (e) { e.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('da'); zo.unobserve(x.target); } }); }, { rootMargin: '0px 0px -10% 0px' });
+    document.querySelectorAll('.zeig').forEach(function (el) { zo.observe(el); });
+  } else { document.querySelectorAll('.zeig').forEach(function (el) { el.classList.add('da'); }); }
+})();
+</script>
+</body>
+</html>
