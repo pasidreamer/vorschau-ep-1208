@@ -159,6 +159,13 @@ a { color: var(--blau); text-underline-offset: 0.22em; }
 .kapitel__nr { font-weight: 700; color: var(--hell); font-size: 1rem; }
 .kapitel h2 { font-size: clamp(2rem, 1.2rem + 2.6vw, 3.6rem); }
 .kapitel p { font-size: clamp(1.125rem, 1rem + 0.4vw, 1.375rem); color: #dfe6ee; }
+.kapitel__loesung { display: grid; gap: 6px; margin-top: 4px; padding: 14px 18px 16px; border-left: 4px solid var(--hell); border-radius: 0 10px 10px 0;
+  background: linear-gradient(90deg, rgba(64, 113, 161, .42), rgba(64, 113, 161, .16)); box-shadow: inset 0 0 0 1px rgba(128, 160, 192, .22); }
+.kapitel__tun { display: inline-flex; align-items: center; gap: 8px; font-size: 0.875rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: #b9d3ec; }
+.kapitel__tun .icon { width: 1.1em; height: 1.1em; }
+.kapitel .kapitel__loesung p { color: #fff; font-weight: 700; font-size: clamp(1.1875rem, 1.05rem + 0.45vw, 1.4375rem); line-height: 1.35; }
+.kapitel.an .kapitel__loesung { animation: loesung-auf 900ms var(--ease) 350ms both; }
+@keyframes loesung-auf { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 .film__fortschritt { position: absolute; z-index: 2; left: var(--rand); right: var(--rand); bottom: 28px; height: 3px; background: rgba(255, 255, 255, .15); border-radius: 2px; transition: opacity 600ms ease; }
 .film.fertig .film__fortschritt { opacity: 0; }
 .film__fortschritt span { display: block; height: 100%; width: calc(var(--p, 0) * 100%); background: var(--hell); border-radius: 2px; }
@@ -169,6 +176,13 @@ a { color: var(--blau); text-underline-offset: 0.22em; }
   .kapitel.an { transform: none; }
   .film__fortschritt { bottom: 84px; }
   .film__symbol { top: 12px; bottom: auto; }
+}
+@media (max-width: 760px) and (max-height: 720px) {
+  .kapitel { bottom: 96px; gap: 10px; }
+  .kapitel h2 { font-size: 1.75rem; }
+  .kapitel p { font-size: 1.0625rem; }
+  .kapitel__loesung { padding: 10px 14px 12px; }
+  .kapitel .kapitel__loesung p { font-size: 1.0625rem; }
 }
 .film--still { height: auto; }
 .film--still .film__buehne { position: relative; top: 0; height: auto; display: grid; }
@@ -253,15 +267,29 @@ a.nachweis:hover { color: #fff; text-decoration: underline; }
 .leistung__bild img { width: 86%; height: 86%; object-fit: contain; }
 .leistung__text { display: grid; gap: 16px; }
 .leistung__marke { font-weight: 700; color: var(--mittel); }
-.abos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--spalt); padding-top: clamp(32px, 4vw, 56px); border-top: 1px solid var(--fuge); }
-.abos__kopf { grid-column: 1 / -1; display: grid; gap: 10px; max-width: 720px; }
-.abos__kopf h3 { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.4rem); color: var(--blau); }
-.abo { display: grid; gap: 16px; align-content: start; justify-items: start; background: #fff; border: 1px solid var(--fuge); border-top: 4px solid var(--blau); border-radius: 10px; padding: clamp(22px, 2.4vw, 32px); }
-.abo h4 { margin: 0; font-size: 1.375rem; line-height: 1.15; color: var(--ink); }
+/* ---------- 5b · Service-Abos ---------- */
+.abos { padding-block: var(--abstand); background: linear-gradient(#e8eef5, var(--alu-0) 70%); }
+.abos__kopf { display: grid; gap: 16px; max-width: 760px; margin-bottom: clamp(32px, 4vw, 56px); }
+.abos__marke { display: inline-flex; width: fit-content; padding: 4px 12px; border-radius: 999px; background: var(--wahl); color: var(--blau); font-weight: 600; font-size: 0.9375rem; }
+.abos__raster { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 28px); align-items: stretch; }
+.abo { display: grid; grid-template-rows: auto 1fr; background: #fff; border: 1px solid var(--fuge); border-radius: 12px; overflow: hidden; box-shadow: 0 12px 30px rgba(15, 34, 54, .07); }
+.abo__bild { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #fff; }
+.abo__bild img { width: 100%; height: 100%; object-fit: cover; }
+.abo__bild--produkt img { object-fit: contain; padding: 14px; }
+.abo__bild--erinnerung { display: grid; place-items: center; background: linear-gradient(135deg, var(--blau), #0a5aa6); color: #fff; }
+.abo__bild--erinnerung svg { width: 34%; height: auto; stroke-width: 1.4; }
+.abo__inhalt { display: grid; gap: 16px; align-content: start; justify-items: start; padding: clamp(22px, 2.2vw, 30px); }
+.abo h3 { font-size: clamp(1.375rem, 1.2rem + 0.5vw, 1.625rem); color: var(--ink); }
 .abo__preis { color: var(--ink-2); }
-.abo__preis strong { font-size: 1.75rem; color: var(--blau); }
+.abo__preis strong { font-size: 1.875rem; color: var(--blau); }
 .abo__klein { font-size: 0.9375rem; color: var(--ink-2); }
-@media (max-width: 760px) { .abos { grid-template-columns: 1fr; } }
+.abo .knopf { margin-top: auto; }
+.abo--gratis { border-color: var(--blau); box-shadow: 0 0 0 2px var(--blau), 0 12px 30px rgba(0, 66, 130, .12); }
+.abo--gratis .abo__preis strong { color: var(--gut); }
+.sorglos__weiter { color: var(--auf-blau); font-size: 1rem; }
+.sorglos__weiter a { color: #fff; font-weight: 600; }
+@media (max-width: 1080px) { .abos__raster { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 700px) { .abos__raster { grid-template-columns: 1fr; } }
 .leistung h3 { font-size: clamp(1.6rem, 1.2rem + 1.3vw, 2.4rem); color: var(--blau); }
 .posten { background: #fff; border: 1px solid var(--fuge); border-radius: 8px; padding: 6px 20px; max-width: 560px; }
 .posten div { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--alu-2); }
@@ -379,7 +407,7 @@ a.nachweis:hover { color: #fff; text-decoration: underline; }
     <a class="marke" href="#" aria-label="ep-group Haustechnik, Startseite"><img src="bilder/logo-ep-group-haustechnik.svg" width="51" height="46" alt="ep-group Haustechnik"></a>
     <span class="etikett">Designbeispiel</span>
     <nav class="menue" aria-label="Hauptmenü">
-      <a href="#kalk">Kalk im Boiler</a><a href="#entkalkung">Entkalkung &amp; Preise</a><a href="#sorglos">Sorglos-Paket</a><a href="#weitere">Weitere Leistungen</a><a href="#kontakt">Kontakt</a>
+      <a href="#kalk">Kalk im Boiler</a><a href="#entkalkung">Entkalkung &amp; Preise</a><a href="#sorglos">Sorglos-Paket</a><a href="#abos">Service-Abos</a><a href="#weitere">Weitere Leistungen</a><a href="#kontakt">Kontakt</a>
       <a class="tel" href="tel:+41848100908"><svg class="icon" aria-hidden="true"><use href="#i-tel"/></svg><span>0848&nbsp;10&nbsp;09&nbsp;08</span></a>
     </nav>
   </div>
@@ -421,9 +449,9 @@ a.nachweis:hover { color: #fff; text-decoration: underline; }
       <img src="bilder/02-heizstab-verkalkt.webp" width="1600" height="905" alt="">
     </div>
     <canvas aria-hidden="true"></canvas>
-    <div class="kapitel" data-ab="0" data-bis="0.3"><span class="kapitel__nr">1 / 3</span><h2>Hartes Wasser hinterlässt Kalk.</h2><p>Je wärmer das Wasser, desto mehr Kalk setzt sich am Heizstab fest. Ist es zu kühl, können sich Legionellen vermehren. Darum prüfen wir den Thermostat am Heizstab und stellen Ihren Boiler auf die richtige Temperatur ein: warm genug gegen Legionellen, nicht so heiss, dass sich unnötig Kalk ansetzt.</p></div>
-    <div class="kapitel" data-ab="0.3" data-bis="0.6"><span class="kapitel__nr">2 / 3</span><h2>Kalk isoliert.</h2><p>Die Wärme muss zuerst durch den Kalk. Ihr Boiler braucht mehr Energie und heizt länger.</p></div>
-    <div class="kapitel" data-ab="0.6" data-bis="1.01"><span class="kapitel__nr">3 / 3</span><h2>Bis er durchbrennt.</h2><p>Die Hitze staut sich im Heizstab. Der Überhitzungsschutz schaltet ab, oder der Heizstab brennt durch. Was bleibt, ist kaltes Wasser.</p></div>
+    <div class="kapitel" data-ab="0" data-bis="0.3"><span class="kapitel__nr">1 / 3</span><h2>Hartes Wasser hinterlässt Kalk.</h2><p>Je wärmer das Wasser, desto mehr Kalk setzt sich am Heizstab fest. Ist es zu kühl, können sich Legionellen vermehren.</p><div class="kapitel__loesung"><span class="kapitel__tun"><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>Das tun wir</span><p>Wir prüfen den Thermostat am Heizstab und stellen Ihren Boiler auf die richtige Temperatur ein.</p></div></div>
+    <div class="kapitel" data-ab="0.3" data-bis="0.6"><span class="kapitel__nr">2 / 3</span><h2>Kalk isoliert.</h2><p>Der Heizstab ist verkalkt. Die Wärme muss zuerst durch den Kalk: Ihr Boiler braucht mehr Energie und heizt länger.</p><div class="kapitel__loesung"><span class="kapitel__tun"><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>Das tun wir</span><p>Wir entfernen den Kalk vom Heizstab und aus dem Boiler. So kommt die Wärme wieder direkt ins Wasser.</p></div></div>
+    <div class="kapitel" data-ab="0.6" data-bis="1.01"><span class="kapitel__nr">3 / 3</span><h2>Bis er durchbrennt.</h2><p>Die Hitze staut sich im Heizstab. Der Überhitzungsschutz schaltet ab, oder der Heizstab brennt durch. Was bleibt, ist kaltes Wasser.</p><div class="kapitel__loesung"><span class="kapitel__tun"><svg class="icon" aria-hidden="true"><use href="#i-werkzeug"/></svg>Das tun wir</span><p>Wir erinnern Sie und entkalken rechtzeitig, bevor es so weit kommt.</p></div></div>
     <div class="film__fortschritt" aria-hidden="true"><span></span></div>
     <span class="symbol film__symbol">Symbolbild</span>
   </div>
@@ -540,6 +568,63 @@ a.nachweis:hover { color: #fff; text-decoration: underline; }
         <small>Festpreise inkl. MwSt. Gegenüber der Entkalkung allein kommen Filterkartusche, Dichtung und die Absperrventile dazu: CHF 150.– mehr.</small>
       </dl>
       <div><a class="knopf knopf--hell" href="#anfrage" data-leistung="sorglos">Sorglos-Paket anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a></div>
+      <p class="sorglos__weiter">Lieber jedes Jahr, ohne daran zu denken? <a href="#abos">Zu den Service-Abos</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- 5b · Service-Abos -->
+<section class="abos" id="abos" aria-labelledby="t-abos">
+  <div class="innen">
+    <div class="abos__kopf zeig">
+      <span class="abos__marke">Service-Abos</span>
+      <h2 class="h2" id="t-abos">Wir denken daran, nicht Sie.</h2>
+      <p class="lead">Enthärtungsanlage und Wasserfilter brauchen jedes Jahr Pflege. Wir melden uns, wenn es so weit ist, und kommen vorbei.</p>
+    </div>
+    <div class="abos__raster">
+      <article class="abo zeig">
+        <div class="abo__bild abo__bild--produkt"><img src="bilder/enthaertungsanlage-quellmatic-30.png" width="600" height="600" alt="Enthärtungsanlage Quellmatic 30" loading="lazy"></div>
+        <div class="abo__inhalt">
+          <h3>Wartungsabo Enthärtungsanlage</h3>
+          <p class="abo__preis"><strong>CHF 350.–</strong> pro Jahr</p>
+          <ul class="haken">
+            <li>Jährliche Wartung mit Reinigung und Desinfektion</li>
+            <li>Härte messen und Anlage richtig einstellen</li>
+            <li>Dichtheit und Funktion prüfen, Eintrag ins Kontrollheft</li>
+            <li>Ein Sack Regeneriersalz nachgefüllt</li>
+          </ul>
+          <p class="abo__klein">Inkl. Anfahrt und MwSt., Ersatzteile nach Aufwand. Nach SVGW wartet eine Fachperson die Anlage einmal im Jahr. Salz und Dichtheit kontrollieren Sie selbst alle 2 Monate.</p>
+          <a class="knopf" href="#anfrage" data-leistung="abo-enthaerter">Abo anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </div>
+      </article>
+      <article class="abo zeig">
+        <div class="abo__bild"><img src="bilder/08-filter-ausschnitt.webp" width="660" height="440" alt="Wasserfilter mit durchsichtigem Gehäuse und weisser Filterkartusche an der Hauptleitung." loading="lazy"><span class="nachweis">Symbolbild</span></div>
+        <div class="abo__inhalt">
+          <h3>Filter-Abo</h3>
+          <p class="abo__preis"><strong>CHF 190.–</strong> pro Jahr</p>
+          <ul class="haken">
+            <li>Wir erinnern Sie und kommen einmal im Jahr vorbei</li>
+            <li>Neue Filterkartusche und Dichtung</li>
+            <li>Filter säubern und auf Dichtheit prüfen</li>
+          </ul>
+          <p class="abo__klein">Inkl. Anfahrt und MwSt. Die SVGW empfiehlt, die Kartusche alle 6 Monate zu wechseln. Auf Wunsch kommen wir zweimal im Jahr. Zusammen mit einer Entkalkung kostet der Wechsel nur CHF 90.–.</p>
+          <a class="knopf" href="#anfrage" data-leistung="abo-filter">Abo anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </div>
+      </article>
+      <article class="abo abo--gratis zeig">
+        <div class="abo__bild abo__bild--erinnerung"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/><path d="M4 2C2.8 3.7 2 5.7 2 8"/><path d="M22 8c0-2.3-.8-4.3-2-6"/></svg></div>
+        <div class="abo__inhalt">
+          <h3>Gratis-Erinnerung</h3>
+          <p class="abo__preis"><strong>CHF 0.–</strong> kein Abo</p>
+          <ul class="haken">
+            <li>Sie sagen uns, wann zuletzt entkalkt oder der Filter gewechselt wurde</li>
+            <li>Wir melden uns, wenn es wieder fällig ist</li>
+            <li>Sie entscheiden dann, ob Sie einen Termin wollen</li>
+          </ul>
+          <p class="abo__klein">Keine Verpflichtung. Für die Erinnerung bewahren wir Ihren Namen und Ihre Kontaktangaben auf, bis Sie sich abmelden.</p>
+          <a class="knopf knopf--rand" href="#anfrage" data-leistung="erinnerung">Erinnerung einrichten<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
+        </div>
+      </article>
     </div>
   </div>
 </section>
@@ -584,35 +669,6 @@ a.nachweis:hover { color: #fff; text-decoration: underline; }
         <div><a class="knopf knopf--rand" href="#anfrage" data-leistung="waermepumpe">Wärmepumpe anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a></div>
       </div>
     </article>
-    <div class="abos" id="abos">
-      <div class="abos__kopf zeig">
-        <h3>Wartung im Abo</h3>
-        <p>Wir denken an den Termin und melden uns bei Ihnen. Sie müssen nichts mehr im Kopf behalten.</p>
-      </div>
-      <article class="abo zeig">
-        <h4>Wartungsabo Enthärtungsanlage</h4>
-        <p class="abo__preis"><strong>CHF 350.–</strong> pro Jahr</p>
-        <ul class="haken">
-          <li>Jährliche Wartung mit Reinigung und Desinfektion</li>
-          <li>Härte messen und Anlage richtig einstellen</li>
-          <li>Dichtheit und Funktion prüfen, Eintrag ins Kontrollheft</li>
-          <li>Ein Sack Regeneriersalz nachgefüllt</li>
-        </ul>
-        <p class="abo__klein">Inkl. Anfahrt und MwSt., Ersatzteile nach Aufwand. Nach SVGW kontrollieren Sie selbst alle 2 Monate Salz und Dichtheit. Eine Fachperson wartet die Anlage einmal im Jahr.</p>
-        <a class="knopf knopf--rand" href="#anfrage" data-leistung="abo-enthaerter">Abo anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
-      </article>
-      <article class="abo zeig">
-        <h4>Filter-Abo</h4>
-        <p class="abo__preis"><strong>CHF 190.–</strong> pro Jahr</p>
-        <ul class="haken">
-          <li>Einmal im Jahr neue Filterkartusche und Dichtung</li>
-          <li>Filtergehäuse reinigen und auf Dichtheit prüfen</li>
-          <li>Anfahrt inbegriffen</li>
-        </ul>
-        <p class="abo__klein">Inkl. MwSt. Die SVGW empfiehlt, die Kartusche alle 6 Monate zu wechseln. Auf Wunsch kommen wir zweimal im Jahr. Im gleichen Termin wie eine Entkalkung oder Enthärter-Wartung kostet der Wechsel nur CHF 90.–.</p>
-        <a class="knopf knopf--rand" href="#anfrage" data-leistung="abo-filter">Abo anfragen<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></a>
-      </article>
-    </div>
   </div>
 </section>
 
@@ -624,7 +680,7 @@ a.nachweis:hover { color: #fff; text-decoration: underline; }
       <li class="zeig"><h3>Anfragen</h3><p>Rufen Sie an oder schreiben Sie uns. Möchten Sie zuerst nur lesen, schicken wir Ihnen Unterlagen.</p></li>
       <li class="zeig"><h3>Beraten</h3><p>Unsere Techniker klären mit Ihnen, ob Ihr Boiler mechanisch oder chemisch entkalkt wird, und vereinbaren einen Termin.</p></li>
       <li class="zeig"><h3>Entkalken</h3><p>Mechanisch zum Festpreis oder chemisch nach Offerte. Eine chemische Entkalkung dauert 4 bis 8 Stunden.</p></li>
-      <li class="zeig"><h3>Service</h3><p>Wir führen sämtliche Service-Arbeiten durch, auf Wunsch gleich mit dem Sorglos-Paket oder im Wartungsabo.</p></li>
+      <li class="zeig"><h3>Service</h3><p>Wir führen sämtliche Service-Arbeiten durch, auf Wunsch gleich mit dem Sorglos-Paket oder im Service-Abo.</p></li>
     </ol>
   </div>
 </section>
@@ -682,6 +738,7 @@ a.nachweis:hover { color: #fff; text-decoration: underline; }
           <option value="enthaertung">Enthärtungsanlage</option>
           <option value="abo-enthaerter">Wartungsabo Enthärtungsanlage</option>
           <option value="abo-filter">Filter-Abo</option>
+          <option value="erinnerung">Gratis-Erinnerung</option>
           <option value="waermepumpe">Warmwasser-Wärmepumpe</option>
           <option value="offen">Weiss ich noch nicht, bitte beraten</option>
         </select>
@@ -706,7 +763,7 @@ a.nachweis:hover { color: #fff; text-decoration: underline; }
       <p class="formular__fehler" role="alert" hidden>Bitte füllen Sie die markierten Felder aus.</p>
       <div class="formular__fuss">
         <button class="knopf" type="submit">Anfrage senden<svg class="icon" aria-hidden="true"><use href="#i-pfeil"/></svg></button>
-        <p class="formular__hinweis">Ihre Angaben nutzen wir nur für Ihre Anfrage.</p>
+        <p class="formular__hinweis">Ihre Angaben nutzen wir nur für Ihre Anfrage, bei der Gratis-Erinnerung für die Erinnerung.</p>
       </div>
       <div class="formular__danke" role="status" hidden>
         <strong>Danke für Ihre Anfrage.</strong>
@@ -768,7 +825,7 @@ a.nachweis:hover { color: #fff; text-decoration: underline; }
       var img = naechstes(i0); if (!img) return; letztes = pos;
       var img2 = t > 0.02 ? naechstes(Math.min(anzahl - 1, i0 + 1)) : null;
       var cw = canvas.width, ch = canvas.height, iw = img.naturalWidth, ih = img.naturalHeight, handy = window.innerWidth < 761, s, x, y;
-      if (handy) { s = cw / iw; x = 0; y = ch * 0.34 - ih * s / 2; }
+      if (handy) { s = cw / iw; x = 0; y = ch * (window.innerHeight < 720 ? 0.2 : 0.34) - ih * s / 2; }
       else { s = Math.min(cw * 0.7 / iw, ch * 0.96 / ih); x = cw - iw * s + cw * 0.02; y = (ch - ih * s) / 2; }
       var w = iw * s, h = ih * s, bg = '22,22,24';
       ctx.fillStyle = 'rgb(' + bg + ')'; ctx.fillRect(0, 0, cw, ch); ctx.drawImage(img, x, y, w, h);
